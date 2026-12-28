@@ -2,7 +2,7 @@ import pytest
 from faker import Faker
 from app import schemas
 from app.config import settings
-from jose import JWTError, jwt
+import jwt
 
 def test_create_user(client):
     user_email = 'abc@gmail.com'

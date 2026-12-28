@@ -1,4 +1,4 @@
-from jose import JWTError, jwt
+import jwt
 from datetime import datetime, timedelta
 import schemas, database, models
 from fastapi import Depends, status, HTTPException
@@ -33,7 +33,7 @@ def verify_access_token(token: str, credentials_exception):
             raise credentials_exception
 
         token_data = schemas.TokenData(id=id)
-    except JWTError:
+    except jwt.InvalidTokenError:
         raise credentials_exception
 
     return token_data
